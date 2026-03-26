@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gizlilik Politikası — Sunny Learns English</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #FF6B35;
+      --yellow: #FFD23F;
+      --teal:   #00C9A7;
+      --violet: #7B2FBE;
+      --pink:   #FF6B9D;
+      --dark:   #2D2D44;
+      --mid:    #6B6B8A;
+      --bg:     #F7F9FF;
+      --card:   #FFFFFF;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      padding: 56px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .header-icon {
+      font-size: 72px;
+      display: block;
+      margin-bottom: 12px;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    header h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(28px, 6vw, 48px);
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 3px 10px rgba(0,0,0,.15);
+    }
+    header p {
+      color: rgba(255,255,255,.9);
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .wave {
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 60px;
+    }
+    .wave path { fill: var(--bg); }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 40px;
+      margin-bottom: 40px;
+    }
+    .section {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(45,45,68,.06);
+      border-left: 5px solid var(--orange);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .section.visible { opacity: 1; transform: translateY(0); }
+    .section:nth-child(2)  { border-left-color: var(--teal); }
+    .section:nth-child(3)  { border-left-color: var(--violet); }
+    .section:nth-child(4)  { border-left-color: var(--pink); }
+    .section:nth-child(5)  { border-left-color: var(--yellow); }
+    .section:nth-child(6)  { border-left-color: var(--orange); }
+    .section:nth-child(7)  { border-left-color: var(--teal); }
+    .section:nth-child(8)  { border-left-color: var(--violet); }
+    .section:nth-child(9)  { border-left-color: var(--pink); }
+    .section:nth-child(10) { border-left-color: var(--yellow); }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .section-icon { font-size: 28px; line-height: 1; }
+    .section h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .section p {
+      color: var(--mid);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .section p:last-child { margin-bottom: 0; }
+    ul.check-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    ul.check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--mid);
+      font-size: 15px;
+    }
+    ul.check-list li::before { content: '✅'; flex-shrink: 0; margin-top: 1px; }
+    ul.cross-list li::before { content: '❌'; }
+    ul.info-list  li::before { content: '📌'; }
+    .highlight {
+      background: linear-gradient(135deg, #E8F8F5, #D5F5E3);
+      border: 1.5px solid #00C9A7;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 14px;
+      font-size: 15px;
+      color: #1a6b5a;
+      font-weight: 600;
+    }
+    .highlight.warn {
+      background: linear-gradient(135deg, #FFF3CD, #FFEAA7);
+      border-color: var(--yellow);
+      color: #7d5a00;
+    }
+    .contact-card {
+      background: linear-gradient(135deg, var(--orange), var(--pink));
+      border-radius: var(--radius);
+      padding: 36px;
+      text-align: center;
+      color: #fff;
+      margin-top: 32px;
+      box-shadow: 0 8px 30px rgba(255,107,53,.25);
+    }
+    .contact-card h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .contact-card p { opacity: .9; font-size: 15px; margin-bottom: 18px; }
+    .contact-card a {
+      display: inline-block;
+      background: #fff;
+      color: var(--orange);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: transform .2s;
+    }
+    .contact-card a:hover { transform: scale(1.05); }
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--mid);
+      font-size: 13px;
+    }
+    footer span { color: var(--orange); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="header-icon">☀️</span>
+  <h1>Sunny Learns English</h1>
+  <p>Gizlilik Politikası / Privacy Policy</p>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z"/>
+  </svg>
+</header>
+
+<main>
+
+  <div class="badge">📅 Son güncelleme: Mart 2026</div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">📋</span>
+      <h2>Genel Bakış</h2>
+    </div>
+    <p><strong>Sunny Learns English</strong>, çocukların oyun oynayarak İngilizce öğrenmesini sağlayan eğitici bir mobil uygulamadır. Bu gizlilik politikası, uygulamamızın kişisel verilerle nasıl ilgilendiğini açıklamaktadır.</p>
+    <div class="highlight">
+      🛡️ <strong>Kısa özet:</strong> Uygulamamız hiçbir kişisel veri toplamaz, üçüncü taraflarla paylaşmaz ve reklam göstermez. Çocuklarınız tamamen güvende!
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🚫</span>
+      <h2>Toplamadığımız Veriler</h2>
+    </div>
+    <p>Sunny Learns English aşağıdaki bilgilerin <strong>hiçbirini</strong> toplamaz:</p>
+    <ul class="check-list cross-list">
+      <li>Ad, soyad veya diğer kimlik bilgileri</li>
+      <li>E-posta adresi veya telefon numarası</li>
+      <li>Konum / GPS verisi</li>
+      <li>Fotoğraf, kamera veya mikrofon erişimi</li>
+      <li>Cihaz tanımlayıcıları (IMEI, reklam kimliği vb.)</li>
+      <li>Çocuğun adı veya yaşı</li>
+      <li>Ödeme veya finansal bilgi</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">💾</span>
+      <h2>Cihazda Saklanan Veriler</h2>
+    </div>
+    <p>Uygulama, oyun ilerlemesini <strong>yalnızca cihazınızda yerel olarak</strong> saklar. Bu veriler:</p>
+    <ul class="check-list">
+      <li>Tamamlanan seviyeler ve kazanılan yıldızlar</li>
+      <li>Öğrenilen kelimeler ve puan bilgisi</li>
+      <li>Seçilen karakter tercihi</li>
+    </ul>
+    <div class="highlight">
+      Bu veriler internet üzerinden hiçbir sunucuya gönderilmez. Uygulama silindiğinde otomatik olarak silinir.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🌐</span>
+      <h2>İnternet Bağlantısı</h2>
+    </div>
+    <p>Sunny Learns English <strong>internet bağlantısı gerektirmez</strong> ve internet üzerinden herhangi bir veri aktarımı gerçekleştirmez. Uygulama tamamen çevrimdışı çalışır.</p>
+    <div class="highlight warn">
+      ⚠️ İleride eklenecek özellikler için bu politika güncellenecek ve ebeveynler bilgilendirilecektir.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">📢</span>
+      <h2>Reklamlar</h2>
+    </div>
+    <p>Sunny Learns English <strong>hiçbir reklam içermez</strong>. Üçüncü taraf reklam ağları (AdMob, Meta Audience Network vb.) kullanılmamaktadır.</p>
+    <ul class="check-list cross-list">
+      <li>Hedefli reklam yok</li>
+      <li>Reklam takibi yok</li>
+      <li>Uygulama içi satın alma yok (şu an için)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">👨‍👩‍👧</span>
+      <h2>Çocukların Gizliliği (COPPA / KVKK)</h2>
+    </div>
+    <p>Sunny Learns English <strong>13 yaşın altındaki çocuklar</strong> için tasarlanmıştır. ABD'nin COPPA ve Türkiye'nin KVKK düzenlemelerine tam uyum sağlanmaktadır.</p>
+    <ul class="check-list">
+      <li>Çocuklardan hiçbir kişisel veri toplanmaz</li>
+      <li>Çocukların verileri asla üçüncü taraflarla paylaşılmaz</li>
+      <li>Ebeveyn onayı gerektiren hiçbir özellik bulunmaz</li>
+      <li>Sosyal medya veya harici bağlantı yok</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🔗</span>
+      <h2>Üçüncü Taraf Hizmetler</h2>
+    </div>
+    <p>Uygulama yalnızca şu açık kaynak Flutter paketlerini kullanmaktadır:</p>
+    <ul class="check-list">
+      <li><strong>google_fonts</strong> — yazı tiplerini yükler (font dosyaları yerel)</li>
+      <li><strong>flutter_animate</strong> — animasyon kütüphanesi (yalnızca yerel)</li>
+      <li><strong>confetti</strong> — kutlama efekti (yalnızca yerel)</li>
+      <li><strong>shared_preferences</strong> — yerel veri saklama</li>
+    </ul>
+    <div class="highlight">
+      Bu paketlerin hiçbiri kullanıcı verisi toplamaz veya dış sunuculara veri göndermez.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🔒</span>
+      <h2>Güvenlik</h2>
+    </div>
+    <p>Uygulama veri toplamadığından, veri güvenliği ihlali riski bulunmamaktadır. Cihazda saklanan ilerleme verileri Android'in standart uygulama sandbox koruması ile güvence altındadır.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">✏️</span>
+      <h2>Politika Değişiklikleri</h2>
+    </div>
+    <p>Bu gizlilik politikasında yapılacak önemli değişiklikler uygulama güncellemesi aracılığıyla duyurulacaktır. En güncel versiyonu her zaman bu sayfada bulabilirsiniz.</p>
+    <ul class="check-list info-list">
+      <li>Politikanın en son versiyonu uygulama mağazası sayfasında bağlantı olarak yer alır</li>
+      <li>Önemli değişiklikler için uygulama içi bildirim gönderilir</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">⚖️</span>
+      <h2>Geçerli Mevzuat</h2>
+    </div>
+    <p>Bu politika aşağıdaki yasal düzenlemelere uygun olarak hazırlanmıştır:</p>
+    <ul class="check-list info-list">
+      <li>🇹🇷 Türkiye — KVKK (6698 sayılı Kişisel Verilerin Korunması Kanunu)</li>
+      <li>🇪🇺 Avrupa Birliği — GDPR (Genel Veri Koruma Yönetmeliği)</li>
+      <li>🇺🇸 ABD — COPPA (Children's Online Privacy Protection Act)</li>
+      <li>📱 Google Play — Çocuk politikası gereksinimleri</li>
+    </ul>
+  </div>
+
+  <div class="contact-card">
+    <h2>📬 Bize Ulaşın</h2>
+    <p>Gizlilik politikamız hakkında sorularınız için lütfen iletişime geçin.</p>
+    <a href="mailto:serdarkayis@gmail.com">serdarkayis@gmail.com</a>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 Sunny Learns English — Tüm hakları saklıdır. Made with <span>❤️</span> for little learners.
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
